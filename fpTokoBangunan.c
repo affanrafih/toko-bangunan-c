@@ -74,6 +74,21 @@ void tambahData() {
     printf("Data berhasil ditambahkan.\n");
 }
 
+void tampilData() {
+    int k, i, ada;
+
+    for (k = 0; k < 5; k++) {
+        printf("\n=== %s ===\n", kelompok[k]);
+        ada = 0;
+        for (i = 0; i < jumlah; i++) {
+            if (data[i].kelompok == k) {
+                printf("%3d. %s - Rp%ld\n     %s\n", i + 1, data[i].nama, data[i].harga, data[i].deskripsi);
+                ada = 1;
+            }
+        }
+        if (!ada) printf("  (belum ada data)\n");
+    }
+}
 int menuUtama() {
     const char *menu[5] = {"(T)ambah Data", "(U)bah Data", "(H)apus Data", "Tampi(l)kan Data", "(K)eluar"};
     const char tombol[5] = {'t', 'u', 'h', 'l', 'k'};
@@ -111,6 +126,7 @@ int main() {
     while ((pilihan = menuUtama()) != 4) {
         system("cls");
         if(pilihan == 0) tambahData();
+        else if(pilihan == 3) tampilData();
         else printf("Fitur belum dibuat \n");
         printf("\nTekan sembarang tombol untuk kembali ke menu utama");
         getch();
