@@ -18,7 +18,63 @@ int jumlah = 0;
 
 const char *kelompok[5] = {"Semen", "Cat", "Keramik", "Sanitasi", "Elektronik"};
 
-int menuUtama(void) {
+void bersihkan() {
+    while (getchar() != '\n');
+}
+
+long bacaAngka(long min, long maks) {
+    long angka;
+
+    do {
+        angka = -1;
+        scanf("%ld", &angka);
+        bersihkan();
+        if (angka < min || angka > maks)
+            printf("Masukkan angka %ld sampai %ld: ", min, maks);
+    } while (angka < min || angka > maks);
+
+    return angka;
+}
+
+void bacaNama(char nama[]) {
+    printf("Nama      : ");
+    scanf(" %49[^\n]", nama);
+    bersihkan();
+}
+
+void bacaDeskripsi(char deskripsi[]) {
+    printf("Deskripsi : ");
+    scanf(" %99[^\n]", deskripsi);
+    bersihkan();
+}
+
+int pilihKelompok() {
+    int i;
+    for (i = 0; i < 5; i++)
+        printf("  %d. %s\n", i + 1, kelompok[i]);
+    printf("Pilih kelompok (1-5): ");
+    return bacaAngka(1, 5) - 1;
+}
+
+void tambahData() {
+    struct Barang b;
+
+    if (jumlah == MAKS) {
+        printf("Data sudah penuh.\n");
+        return;
+    }
+    b.kelompok = pilihKelompok();
+    bacaNama(b.nama);
+    bacaDeskripsi(b.deskripsi);
+    printf("Harga     : ");
+    b.harga = bacaAngka(1, 2000000000L);
+
+    data[jumlah] = b;
+    jumlah++;
+    printf("Data berhasil ditambahkan.\n");
+}
+
+int menuUtama() {
     const char *menu[5] = {"(T)ambah Data", "(U)bah Data", "(H)apus Data", "Tampi(l)kan Data", "(K)eluar"};
     const char tombol[5] = {'t', 'u', 'h', 'l', 'k'};
     int posisi = 0, i, c;
@@ -54,7 +110,8 @@ int main() {
 
     while ((pilihan = menuUtama()) != 4) {
         system("cls");
-        printf(" %d \n", pilihan);
+        if(pilihan == 0) tambahData();
+        else printf("Fitur belum dibuat \n");
         printf("\nTekan sembarang tombol untuk kembali ke menu utama");
         getch();
     }
