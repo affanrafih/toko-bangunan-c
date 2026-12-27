@@ -119,6 +119,37 @@ void tampilData() {
         if (!ada) printf("  (belum ada data)\n");
     }
 }
+
+int pilihBarang() {
+    if (jumlah == 0) {
+        printf("Data masih kosong.\n");
+        return -1;
+    }
+    tampilData();
+    printf("\nNomor barang (0 = batal): ");
+    return bacaAngka(0, jumlah) - 1;
+}
+
+void ubahData() {
+    int i = pilihBarang();
+    int pilihan;
+
+    if (i < 0) return;
+
+    printf("\n1. Nama\n2. Deskripsi\n3. Harga\n");
+    printf("Yang diubah (1-3): ");
+    pilihan = bacaAngka(1, 3);
+
+    if (pilihan == 1) bacaNama(data[i].nama); 
+    else if (pilihan == 2) bacaDeskripsi(data[i].deskripsi); 
+    else 
+        printf("Harga     : ");
+        data[i].harga = bacaAngka(1, 2000000000L);    
+
+    simpanData();
+    printf("Data berhasil diubah.\n");
+}
+
 int menuUtama() {
     const char *menu[5] = {"(T)ambah Data", "(U)bah Data", "(H)apus Data", "Tampi(l)kan Data", "(K)eluar"};
     const char tombol[5] = {'t', 'u', 'h', 'l', 'k'};
@@ -157,6 +188,7 @@ int main() {
     while ((pilihan = menuUtama()) != 4) {
         system("cls");
         if(pilihan == 0) tambahData();
+        else if(pilihan == 1) ubahData();
         else if(pilihan == 3) tampilData();
         else printf("Fitur belum dibuat \n");
         printf("\nTekan sembarang tombol untuk kembali ke menu utama");
