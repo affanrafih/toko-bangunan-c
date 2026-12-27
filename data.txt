@@ -1,0 +1,5 @@
+0|Semen Tiga Roda|Semen portland 40 kg|55000
+1|Cat Avian|Cat kayu dan besi 1 kg|70000
+2|Keramik Roman|Ukuran 40x40 cm per dus|65000
+3|Kran Onda|Kran air 1/2 inci|35000
+4|Lampu Philips|Lampu LED 9 watt|30000

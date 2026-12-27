@@ -150,6 +150,24 @@ void ubahData() {
     printf("Data berhasil diubah.\n");
 }
 
+void hapusData() {
+    int i = pilihBarang();
+    char yakin;
+
+    if (i < 0) return;
+
+    printf("Hapus \"%s\"? (y/n): ", data[i].nama);
+    scanf(" %c", &yakin);
+    bersihkan();
+    if (yakin != 'y' && yakin != 'Y') return;
+
+    for (; i < jumlah - 1; i++)
+        data[i] = data[i + 1];
+    jumlah--;
+    simpanData();
+    printf("Data berhasil dihapus.\n");
+}
+
 int menuUtama() {
     const char *menu[5] = {"(T)ambah Data", "(U)bah Data", "(H)apus Data", "Tampi(l)kan Data", "(K)eluar"};
     const char tombol[5] = {'t', 'u', 'h', 'l', 'k'};
@@ -181,6 +199,11 @@ int menuUtama() {
     }
 }
 
+void tungguTombol(void) {
+    int c = getch();
+    if (c == 0 || c == 224) getch();
+}
+
 int main() {
     int pilihan;
 
@@ -189,10 +212,11 @@ int main() {
         system("cls");
         if(pilihan == 0) tambahData();
         else if(pilihan == 1) ubahData();
-        else if(pilihan == 3) tampilData();
-        else printf("Fitur belum dibuat \n");
+        else if(pilihan == 2) hapusData();
+        else tampilData();
+
         printf("\nTekan sembarang tombol untuk kembali ke menu utama");
-        getch();
+        tungguTombol();
     }
     return 0;
 }
