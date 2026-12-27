@@ -18,6 +18,35 @@ int jumlah = 0;
 
 const char *kelompok[5] = {"Semen", "Cat", "Keramik", "Sanitasi", "Elektronik"};
 
+void muatData() {
+    FILE *f = fopen(NAMA_FILE, "r");
+    struct Barang b;
+
+    if (f == NULL) return;
+
+    while (jumlah < MAKS && fscanf(f, " %d|%49[^|]|%99[^|]|%ld", 
+        &b.kelompok, b.nama, b.deskripsi, &b.harga) == 4) {
+        if (b.kelompok >= 0 && b.kelompok < 5)
+            data[jumlah++] = b;
+    }
+    fclose(f);
+}
+
+void simpanData() {
+    FILE *f = fopen(NAMA_FILE, "w");
+    int i;
+
+    if (f == NULL) {
+        printf("Gagal menyimpan data!\n");
+        return;
+    }
+    for (i = 0; i < jumlah; i++) {
+        fprintf(f, "%d|%s|%s|%ld\n", data[i].kelompok, data[i].nama,
+                data[i].deskripsi, data[i].harga);
+        }
+    fclose(f);
+}
+
 void bersihkan() {
     while (getchar() != '\n');
 }
@@ -71,6 +100,7 @@ void tambahData() {
 
     data[jumlah] = b;
     jumlah++;
+    simpanData();
     printf("Data berhasil ditambahkan.\n");
 }
 
@@ -123,6 +153,7 @@ int menuUtama() {
 int main() {
     int pilihan;
 
+    muatData();
     while ((pilihan = menuUtama()) != 4) {
         system("cls");
         if(pilihan == 0) tambahData();
